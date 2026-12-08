@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="30種類のリップクリームから、衛生観念や使い方のイメージを探索するアーカイブ。">
+  <title>リップケアの価値観アーカイブ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top"><span>DRUGSTORE ARCHIVE / 2026</span><span>日用品のイメージを観察する</span></div>
+    <div class="brand-row">
+      <a class="brand" href="#top" aria-label="トップへ">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span><strong>LIP CARE</strong><small>VALUE & HYGIENE ARCHIVE</small></span>
+      </a>
+      <span class="header-note">30 ITEMS · 5 VIEWPOINTS</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> EVERYDAY OBJECTS, EVERYDAY VALUES</p>
+        <h1 id="page-title">そのリップ、<br><em>どう使ってる？</em></h1>
+        <p class="lead">毎日、唇に触れるもの。清潔だと思う理由も、気にならない理由も、人それぞれ。30種類のリップクリームにまつわるイメージを、売り場を歩くように見比べます。</p>
+      </div>
+      <aside class="intro-stamp" aria-label="アーカイブ概要"><span>ARCHIVE</span><strong>30</strong><small>PRODUCTS</small><i>· · · · ·</i><small>5 CRITERIA</small></aside>
+    </section>
+
+    <section class="research-note" aria-label="調査の見方">
+      <span class="note-icon" aria-hidden="true">i</span>
+      <p><strong>このアーカイブの見方</strong>　評価は商品性能の客観的な格付けではなく、添付資料に記載された印象・語られ方を整理したものです。「偏見・イメージ」は調査テーマを考えるための仮説的な声としてご覧ください。</p>
+    </section>
+
+    <section class="control-panel" aria-label="商品を探す">
+      <div class="search-row">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="商品名・イメージ・キーワードで検索" autocomplete="off"><kbd>検索</kbd></label>
+        <button id="reset-button" class="reset-button" type="button">条件をリセット <span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="quick-search" aria-label="イメージから探す"><span>よく見る言葉</span><div id="quick-chips" class="chip-list"></div></div>
+
+      <div class="criteria-row">
+        <div class="criteria-label"><span>VIEWPOINTS</span><strong>5つの評価軸</strong></div>
+        <div id="criteria-filters" class="criteria-filters"></div>
+        <fieldset class="match-switch"><legend>条件の一致</legend><label><input type="radio" name="match-mode" value="and" checked><span>すべて</span></label><label><input type="radio" name="match-mode" value="or"><span>どれか</span></label></fieldset>
+      </div>
+
+      <div class="options-row">
+        <label class="select-control"><span>形状</span><select id="shape-filter"><option value="all">すべて</option><option value="スティック">スティック</option><option value="チューブ">チューブ</option><option value="ジャー">ジャー</option></select></label>
+        <label class="select-control sort-control"><span>並び順</span><select id="sort-select">
+          <option value="default">陳列番号順</option><option value="score-desc">該当項目が多い順</option><option value="score-asc">該当項目が少ない順</option>
+          <option value="hygienic">衛生的を優先</option><option value="affordable">手軽を優先</option><option value="effective">効果有を優先</option><option value="famous">有名を優先</option><option value="popular">人気を優先</option><option value="shape">形状順</option>
+        </select></label>
+        <fieldset class="view-switch"><legend>表示方法</legend><label><input type="radio" name="display-mode" value="filter" checked><span>絞り込み</span></label><label><input type="radio" name="display-mode" value="highlight"><span>売り場ハイライト</span></label></fieldset>
+      </div>
+    </section>
+
+    <section class="insight-bar" aria-live="polite" aria-label="絞り込み結果">
+      <div class="result-count"><span class="insight-caption">MATCHING ITEMS</span><strong id="result-count">30</strong><span>/ 30本</span></div>
+      <div class="hygiene-insight"><span class="hygiene-mark" aria-hidden="true">衛</span><span>表示中のうち「衛生的」<small>という印象がある割合</small></span><strong id="hygiene-rate">—%</strong></div>
+      <div class="shape-insight" id="shape-summary" aria-label="形状内訳"></div>
+    </section>
+
+    <section class="store-section" aria-labelledby="store-heading">
+      <div class="section-heading"><div><p class="eyebrow">LIP CARE CORNER</p><h2 id="store-heading">リップクリーム売り場</h2></div><p id="store-subtitle" class="store-subtitle">棚から気になる商品を選んでください</p></div>
+      <div id="shelves" class="shelves"></div>
+      <p id="empty-state" class="empty-state" hidden>条件に合う商品がありません。検索語やフィルターを変えてみてください。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div><strong>LIP CARE ARCHIVE</strong><span>身近なものの、身近な価値観。</span></div><p>商品説明・評価は添付資料に基づくアーカイブ上の編集情報です。最新の製品情報は各メーカー公式サイトをご確認ください。</p><small>© 2026 VALUE & HYGIENE ARCHIVE</small></footer>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <button id="close-dialog" class="dialog-close" type="button" aria-label="閉じる">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
